@@ -2,17 +2,20 @@
 [[SND Metadata]]
 author: Censored
 version: 0.1.0
-description: Automates infusing materia into the scroll
+description: >-
+  Automates infusing materia into the scroll
+
+  add a `first = X` when the first step is not 11 materia.
 
 [[End Metadata]]
 --]=====]
 
 local statIndex = { dh = 0, sks = 1, crit = 2, pie = 3, det = 4, sps = 5, ten = 6 }
 local needed = {
-    id = 7875,
+    id = 7878,
     values = {
-        { key = "det", value = 44 },
-        { key = "ten", value = 31 },
+        { key = "dh", value = 34, first = 2 },
+        { key = "det", value = 41 },
     }
 }
 
@@ -36,7 +39,7 @@ while true do
         local current = tonumber(string.match(text, "%+(%d+)/")) or 0
 
         if current < stat.value then
-            local tier = math.floor(current / 11) + 1
+            local tier = math.min(4, math.floor((current + 11 - (stat.first or 11)) / 11) + 1)
 
             number = statIndex[stat.key] * 4 + tier - 1
 
